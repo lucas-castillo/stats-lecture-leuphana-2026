@@ -7,6 +7,6 @@
   "Fragment": {
     "scope": "markdown",
     "prefix": "fr",
-    "body": " <!-- .element: class=\"fragment\" -->"
+    "body": " <!-- .element: class=\"fragment fade-in-then-semi-out\" -->"
   }
 }
