@@ -1,6 +1,12 @@
 ## Section Slide
 
-Some content.
+Some content. Press ↓ for more.
+
+--
+
+## Vertical Slide
+
+Nested under the section slide.
 
 ---
 
