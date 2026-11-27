@@ -6,3 +6,29 @@
 .reveal h2 {
   text-transform: none;
 }
+
+/* Two-column layouts: title, then image column + text column */
+.reveal .img-left,
+.reveal .img-right {
+  text-align: left;
+}
+
+.reveal .img-left > :nth-child(2),
+.reveal .img-right > :nth-child(2) {
+  width: 48%;
+  margin: 0;
+}
+
+.reveal .img-left > :nth-child(2)  { float: left;  margin-right: 4%; }
+.reveal .img-right > :nth-child(2) { float: right; margin-left: 4%; }
+
+.reveal .img-left img,
+.reveal .img-right img {
+  width: 100%;
+  margin: 0;
+}
+
+.reveal .img-left > :nth-child(n+3),
+.reveal .img-right > :nth-child(n+3) {
+  display: flow-root;
+}

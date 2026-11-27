@@ -10,6 +10,7 @@
   <div class="reveal"><div class="slides">
     <section data-markdown="slides/01-intro.md"></section>
     <section data-markdown="slides/02-content.md"></section>
+    <section data-markdown="slides/03-images.md"></section>
   </div></div>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/markdown/markdown.js"></script>
@@ -17,6 +18,7 @@
   <script>Reveal.initialize({
     markdown: { verticalSeparator: '\r?\n--\r?\n' },
     plugins: [RevealMarkdown, RevealNotes]
-  });</script>
+  });
+  document.querySelector('.reveal').addEventListener('load', () => Reveal.layout(), true);</script>
 </body>
 </html>
