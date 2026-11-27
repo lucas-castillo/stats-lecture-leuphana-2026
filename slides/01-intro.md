@@ -9,5 +9,5 @@ Presenter notes go here. Only visible in speaker view (press S).
 
 ## Agenda
 
-- Point one
-- Point two
+- Point one <!-- .element: class="fragment" -->
+- Point two <!-- .element: class="fragment" -->

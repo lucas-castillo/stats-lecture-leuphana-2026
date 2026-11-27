@@ -10,3 +10,5 @@ Create slides in `slides/*.md` files. Within a `.md` file, separate slides with 
 Add speaker notes prefaced by "Note:" (see `intro.md`). 
 
 To add images, two possible layouts (img left or img right). Add a comment stating the slide class as "img-left" or "img-right", then add title, image, text (in that order irrespective of slide type). 
+
+To add fragments, use class fragment on the element (see `intro.md`). 
