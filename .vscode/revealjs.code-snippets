@@ -1,0 +1,12 @@
+{
+  "Image layout": {
+    "scope": "markdown",
+    "prefix": "lay",
+    "body": "<!-- .slide: class=\"${1|img-right,img-left|}\" -->"
+  },
+  "Fragment": {
+    "scope": "markdown",
+    "prefix": "fr",
+    "body": " <!-- .element: class=\"fragment\" -->"
+  }
+}

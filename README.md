@@ -12,3 +12,5 @@ Add speaker notes prefaced by "Note:" (see `intro.md`).
 To add images, two possible layouts (img left or img right). Add a comment stating the slide class as "img-left" or "img-right", then add title, image, text (in that order irrespective of slide type). 
 
 To add fragments, use class fragment on the element (see `intro.md`). 
+
+The `.vscode/` folder contains snippets to accelerate slide creation. Pressing Tab after writing "lay" will autocomplete the slide layout class for images. Tab after "fr" will make the fragment comment. 
