@@ -19,7 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
   <script>Reveal.initialize({
     transition: 'none', // 'fade' or 'none'
-    markdown: { verticalSeparator: '\r?\n--\r?\n' },
+    markdown: { separator: '\r?\n---[ \t]*\r?\n', verticalSeparator: '\r?\n --[ \t]*\r?\n' },
     plugins: [RevealMarkdown, RevealNotes, RevealHighlight]
   });
   document.querySelector('.reveal').addEventListener('load', () => Reveal.layout(), true);</script>
