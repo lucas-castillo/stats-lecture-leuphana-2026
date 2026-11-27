@@ -17,3 +17,13 @@
 
 - Point one
 - Point two
+
+---
+<!-- .slide: class="img-right" -->
+
+## Text Left, No image
+
+![](images/placeholder-blank.svg)
+
+- Point one
+- Point two
