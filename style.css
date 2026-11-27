@@ -6,6 +6,10 @@
   font-size: 32px;
 }
 
+.reveal strong {
+  color: #2a76dd;
+}
+
 .reveal h1,
 .reveal h2 {
   text-transform: none;
