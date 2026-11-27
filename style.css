@@ -6,6 +6,10 @@
   font-size: 32px;
 }
 
+.reveal .slides {
+  text-align: left;
+}
+
 .reveal strong {
   color: #2a76dd;
 }
@@ -16,11 +20,6 @@
 }
 
 /* Two-column layouts: title, then image column + text column */
-.reveal .img-left,
-.reveal .img-right {
-  text-align: left;
-}
-
 .reveal .img-left > :nth-child(2),
 .reveal .img-right > :nth-child(2) {
   width: 48%;
