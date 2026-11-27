@@ -1,3 +1,7 @@
+:root {
+  --r-background-color: #f4f1ea;
+}
+
 .reveal {
   font-size: 32px;
 }
