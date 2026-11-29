@@ -1,0 +1,36 @@
+Slide palette (background #f4f1ea)
+==================================
+
+Base
+  Background        #f4f1ea
+  Emphasis (bold)   #2a76dd
+  Text              #222222
+  Citations         #6e6a62
+
+Categorical (distinct groups) - use in this order; for scatter plots use only the first 3
+  1  #2a76dd  blue
+  2  #d2652a  orange
+  3  #178f77  teal
+  4  #a97e10  mustard
+  5  #c96a9a  pink
+  6  #4f8f2f  green
+  7  #7656c9  violet
+  8  #c8453f  red
+  More than 8 groups: fold extras into "Other" (#a8a294)
+
+Sequential (low -> high)
+  #86aee9  #5c94e3  #2a76dd  #1d58a8  #123a70
+
+Diverging (below -> baseline -> above)
+  #1d58a8  #86aee9  #d9d3c7  #e8a37c  #a84e1e
+
+Neutrals
+  #222222  values, titles
+  #6e6a62  axis labels, citations
+  #a8a294  "Other", context data
+  #d9d3c7  gridlines
+
+Comma-separated, for pasting into code
+  Categorical  "#2a76dd","#d2652a","#178f77","#a97e10","#c96a9a","#4f8f2f","#7656c9","#c8453f"
+  Sequential   "#86aee9","#5c94e3","#2a76dd","#1d58a8","#123a70"
+  Diverging    "#1d58a8","#86aee9","#d9d3c7","#e8a37c","#a84e1e"
