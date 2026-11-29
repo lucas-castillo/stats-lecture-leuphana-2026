@@ -1,13 +1,46 @@
-# Presentation Title
+# Title
 
-Subtitle or author
+Lucas Castillo
 
 Note:
 Presenter notes go here. Only visible in speaker view (press S).
 
 ---
 
-## Agenda
+<!-- .slide: class="img-right" -->
 
-- Point one <!-- .element: class="fragment fade-in-then-semi-out" -->
-- Point two <!-- .element: class="fragment fade-in-then-semi-out" -->
+## About Me
+
+![](images/placeholder.svg)
+
+- Research Fellow at the University of Warwick  <!-- .element: class="fragment fade-in-then-semi-out" -->
+- Study cognitive processes  <!-- .element: class="fragment fade-in-then-semi-out" -->
+- Methods:  <!-- .element: class="fragment" -->
+    - Experimental Psychology  <!-- .element: class="fragment" -->
+    - Computational Modelling  <!-- .element: class="fragment" -->
+
+---
+
+## Purpose of the Lecture
+
+Twofold: 
+- Give an overview of the whole scientific process - from conceptualization to publication.  <!-- .element: class="fragment fade-in-then-semi-out" -->
+- To relate this process to what you've learned in this module.  <!-- .element: class="fragment fade-in-then-semi-out" -->
+
+---
+
+## Target Article
+![](images/article-face.png)
+
+https://doi.org/10.1016/j.cognition.2026.106554
+
+---
+<!-- .slide: class="img-left" -->
+
+## Warning!
+
+![](images/placeholder.svg)<!-- .element height="50%" width="50%" -->
+
+Venn diagram
+
+
