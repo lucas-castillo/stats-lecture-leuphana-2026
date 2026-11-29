@@ -39,6 +39,12 @@
 .reveal .img-right > :nth-child(n+3) {
   display: flow-root;
 }
+
+/* In-text citations, e.g. (Author, 2020) */
+.reveal .citation {
+  color: #6e6a62;
+}
+
 /* References slide (generated from references.bib) */
 .reveal .references .csl-entry {
   font-size: 0.6em;

@@ -28,14 +28,22 @@
     const known = new Set(bib.data.map(entry => entry.id));
     const cited = new Set();
     const walker = document.createTreeWalker(document.querySelector('.slides'), NodeFilter.SHOW_TEXT);
-    for (let node; (node = walker.nextNode());) {
-      node.textContent = node.textContent.replace(/\[(@[^\]]+)\]/g, (match, keys) => {
-        keys = keys.split(';').map(k => k.trim().slice(1));
+    const nodes = [];
+    for (let node; (node = walker.nextNode());) {nodes.push(node)};
+    for (const node of nodes) {
+      const parts = node.textContent.split(/(\[@[^\]]+\])/); // odd indices are citations
+      if (parts.length === 1) continue;
+      node.replaceWith(...parts.map((part, i) => {
+        if (i % 2 === 0) return part;
+        const keys = part.slice(1, -1).split(';').map(k => k.trim().slice(1));
         const missing = keys.filter(k => !known.has(k));
-        if (missing.length) { console.warn('Not in references.bib:', missing); return match; }
+        if (missing.length) { console.warn('Not in references.bib:', missing); return part; }
         keys.forEach(k => cited.add(k));
-        return bib.format('citation', { template: 'apa', entry: keys });
-      });
+        const span = document.createElement('span');
+        span.className = 'citation';
+        span.textContent = bib.format('citation', { template: 'apa', entry: keys });
+        return span;
+      }));
     }
     if (cited.size) {
       const refs = bib.format('bibliography', { template: 'apa', format: 'html', entry: [...cited] });
