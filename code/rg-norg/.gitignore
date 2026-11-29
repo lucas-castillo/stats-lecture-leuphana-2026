@@ -1,0 +1,22 @@
+.Rproj.user
+.Rhistory
+.Rdata
+.httr-oauth
+.DS_Store
+.idea/
+.ipynb_checkpoints
+
+!analysis/data/**/*.csv
+# Ignore jupyter notebooks -- track paired .py files (via jupytext)
+*.ipynb
+
+# Ignore Large Files (for now, we need to implement some LFS system)
+
+analysis/output/modelling/simulations/
+!analysis/output/modelling/simulations/.gitkeep
+analysis/output/modelling/params.csv
+analysis/output/modelling/obs_summaries.csv
+analysis/output/modelling/sim_summaries.csv
+*.RData
+analysis/data/**/processing/*
+analysis/output/modelling/**.csv

@@ -1,0 +1,11 @@
+data/rdata/*
+*.tar.gz
+OLD/*
+cache/*
+plots/*
+!output/plots/*
+*.rds
+output/modelling/summaries_done.csv
+output/modelling/summaries_temp.csv
+tar.txt
+*.html
