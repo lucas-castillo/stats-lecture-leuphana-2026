@@ -1,12 +1,12 @@
 ## Section Slide
 
-Some content. Press ↓ for more.
+Some content [@tversky1974]. Press ↓ for more.
 
 --
 
 ## Vertical Slide
 
-Nested under the section **slide**.
+Nested under the section **slide** [@kahneman1979; @tversky1974].
 
 ---
 
