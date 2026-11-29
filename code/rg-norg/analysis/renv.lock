@@ -1209,6 +1209,24 @@
       ],
       "Hash": "0c3268cddf4d3a3ce4e7e6330f8e92c8"
     },
+    "ggslayer": {
+      "Package": "ggslayer",
+      "Version": "0.1.0",
+      "Source": "GitHub",
+      "Remotes": "r-lib/usethis, r-lib/devtools",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "ggslayer",
+      "RemoteUsername": "lucas-castillo",
+      "RemotePkgRef": "lucas-castillo/ggslayer",
+      "RemoteRef": "HEAD",
+      "RemoteSha": "359c6d1facdb61b382b5320644f2a2be27a4a1a5",
+      "Requirements": [
+        "ggplot2",
+        "patchwork"
+      ],
+      "Hash": "0d83d9301e5b870c2f5e20707a0e98aa"
+    },
     "ggstats": {
       "Package": "ggstats",
       "Version": "0.9.0",

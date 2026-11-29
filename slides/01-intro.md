@@ -33,6 +33,7 @@ Twofold:
 ![](images/article-face.png)
 
 https://doi.org/10.1016/j.cognition.2026.106554
+[@castillo2026RandomGenerationWhat]
 
 ---
 <!-- .slide: class="img-left" -->
@@ -45,7 +46,10 @@ Venn diagram
 
 ---
 ## Agenda
-1. Conceptualization
-1. Experiment & Hypotheses
-1. Analyses
-1. Publication
+1. Conceptualization  <!-- .element: class="fragment fade-in-then-semi-out" -->
+1. Experiment & Hypotheses  <!-- .element: class="fragment fade-in-then-semi-out" -->
+1. Analyses  <!-- .element: class="fragment fade-in-then-semi-out" -->
+    - Descriptive Analyses
+    - Confirmatory comparisons
+    - Exploratory Analyses
+1. Publication  <!-- .element: class="fragment fade-in-then-semi-out" -->

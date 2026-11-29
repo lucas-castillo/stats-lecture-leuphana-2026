@@ -9,7 +9,7 @@ library(foreach)
 library(doParallel)
 registerDoParallel(detectCores())  # use multicore, set to the number of our cores
 source("src/get_1D_summaries.R")
-n_bootstrap <- 1e4
+n_bootstrap <- 1e2
 
 dir.create(glue("{data_path}/rdata/processing/"), showWarnings = F, recursive = T)
 rg_values <- read_csv(glue("{data_path}/clean/rg_values.csv"))
