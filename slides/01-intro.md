@@ -43,4 +43,9 @@ https://doi.org/10.1016/j.cognition.2026.106554
 
 Venn diagram
 
-
+---
+## Agenda
+1. Conceptualization
+1. Experiment & Hypotheses
+1. Analyses
+1. Publication
