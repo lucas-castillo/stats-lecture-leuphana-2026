@@ -17,10 +17,31 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/markdown/markdown.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/citation-js@0.9/build/citation.min.js"></script>
   <script>Reveal.initialize({
     transition: 'none', // 'fade' or 'none'
     markdown: { verticalSeparator: '\r?\n--\r?\n' },
     plugins: [RevealMarkdown, RevealNotes, RevealHighlight]
+  }).then(async () => {
+    // Citations: [@key] or [@key1; @key2] become APA in-text citations; cited works go on a final References slide
+    const bib = new (require('citation-js'))(await (await fetch('references.bib')).text());
+    const known = new Set(bib.data.map(entry => entry.id));
+    const cited = new Set();
+    const walker = document.createTreeWalker(document.querySelector('.slides'), NodeFilter.SHOW_TEXT);
+    for (let node; (node = walker.nextNode());) {
+      node.textContent = node.textContent.replace(/\[(@[^\]]+)\]/g, (match, keys) => {
+        keys = keys.split(';').map(k => k.trim().slice(1));
+        const missing = keys.filter(k => !known.has(k));
+        if (missing.length) { console.warn('Not in references.bib:', missing); return match; }
+        keys.forEach(k => cited.add(k));
+        return bib.format('citation', { template: 'apa', entry: keys });
+      });
+    }
+    if (cited.size) {
+      const refs = bib.format('bibliography', { template: 'apa', format: 'html', entry: [...cited] });
+      document.querySelector('.slides').insertAdjacentHTML('beforeend', `<section class="references"><h2>References</h2>${refs}</section>`);
+      Reveal.sync();
+    }
   });
   document.querySelector('.reveal').addEventListener('load', () => Reveal.layout(), true);</script>
 </body>

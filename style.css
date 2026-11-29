@@ -39,3 +39,10 @@
 .reveal .img-right > :nth-child(n+3) {
   display: flow-root;
 }
+/* References slide (generated from references.bib) */
+.reveal .references .csl-entry {
+  font-size: 0.6em;
+  padding-left: 2em;
+  text-indent: -2em;
+  margin-bottom: 0.5em;
+}
