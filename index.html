@@ -107,6 +107,51 @@
       const notes = slide.querySelector(':scope > aside.notes');
       notes ? slide.insertBefore(columns, notes) : slide.append(columns);
     }
+
+    alignSequences();
+  }
+
+  // Sequential reveal: consecutive vertical slides with the same column layout and the same title
+  // (e.g. a list growing one item per slide, next to a changing image) keep text and image still.
+  // Each column gets hidden copies of the same column from the other slides, stacked in one grid
+  // cell, so every slide's column is as tall as the tallest version and content sits at its top.
+  function alignSequences() {
+    const key = slide => {
+      const layout = COLUMN_LAYOUTS.find(n => slide.classList.contains(n));
+      const title = slide.querySelector(':scope > h1, :scope > h2, :scope > h3');
+      return layout && slide.querySelector(':scope > .columns') ? `${layout}|${title ? title.textContent.trim() : ''}` : null;
+    };
+    for (const stack of document.querySelectorAll('.reveal .slides > section:has(> section)')) {
+      const runs = [];
+      let prev = null;
+      for (const slide of stack.querySelectorAll(':scope > section')) {
+        const k = key(slide);
+        if (k && k === prev) runs.at(-1).push(slide); else runs.push([slide]);
+        prev = k;
+      }
+      for (const run of runs.filter(r => r.length > 1)) {
+        const cols = run.map(s => [...s.querySelector(':scope > .columns').children]);
+        const originals = cols.map(own => own.map(col => col.cloneNode(true)));
+        cols.forEach((own, i) => own.forEach((col, j) => {
+          const layer = document.createElement('div');
+          layer.className = 'layer';
+          layer.append(...col.childNodes);
+          col.append(layer);
+          originals.forEach((other, k) => {
+            if (k === i || !other[j]) return;
+            const ghost = other[j].cloneNode(true);
+            ghost.className = 'layer ghost';
+            ghost.setAttribute('aria-hidden', 'true');
+            ghost.querySelectorAll('.fragment').forEach(el => el.classList.remove('fragment')); // no extra steps
+            ghost.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+            col.append(ghost);
+          });
+          col.classList.add('sequence');
+          // An image-only column centres its image, so a smaller image sits mid-column, not at the top
+          if (col.querySelector('.layer:not(.ghost) img') && !layer.textContent.trim()) col.classList.add('image-only');
+        }));
+      }
+    }
   }
 
   // Citations: [@key] or [@key1; @key2] become APA in-text citations; cited works go on a final References slide
@@ -138,11 +183,30 @@
     }
   }
 
+  // Fragments on whole list items / paragraphs: the markdown plugin gives an .element comment to the
+  // nearest element before it, so in "- **Point** two <!-- .element: class="fragment" -->" only the
+  // bold word became the fragment. A fragment comment that ends an item or paragraph now applies to all of it
+  function wholeItemFragments() {
+    for (const block of document.querySelectorAll('.reveal .slides li, .reveal .slides p')) {
+      const last = [...block.childNodes].filter(n => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim())).at(-1);
+      if (!last || last.nodeType !== Node.COMMENT_NODE) continue;
+      let el = last.previousSibling;
+      while (el && (el.nodeType !== Node.ELEMENT_NODE || el.nodeName === 'BR')) el = el.previousSibling;
+      if (!el || el.nodeName === 'IMG' || !el.classList.contains('fragment') || block.classList.contains('fragment')) continue;
+      block.classList.add(...el.classList);
+      el.removeAttribute('class');
+      if (el.hasAttribute('data-fragment-index')) {
+        block.setAttribute('data-fragment-index', el.getAttribute('data-fragment-index'));
+        el.removeAttribute('data-fragment-index');
+      }
+    }
+  }
+
   // Runs after RevealMarkdown (plugins initialise in order) and before reveal builds slide
   // backgrounds, numbers, the URL hash position and PDF pages, so the generated slides are included
   const RevealTemplate = {
     id: 'template',
-    init: async () => { applyLayouts(); await applyCitations(); }
+    init: async () => { wholeItemFragments(); applyLayouts(); await applyCitations(); }
   };
 
   Reveal.initialize({

@@ -9,7 +9,7 @@ Create slides in `slides/*.md` files and list each file in `index.html`. Within 
 
 Add speaker notes prefaced by "Note:" (see `01-intro.md`); press S for speaker view.
 
-To add fragments, put `<!-- .element: class="fragment" -->` after the element (see `01-intro.md`). I use "fade-in-then-semi-out" to govern the fragment behaviour, but this is not needed.
+To add fragments, put `<!-- .element: class="fragment" -->` after the element (see `01-intro.md`). I use "fade-in-then-semi-out" to govern the fragment behaviour, but this is not needed. A fragment comment at the end of a list item or paragraph reveals the whole item, even if it contains bold, italics or links (`- **Point** two <!-- .element: class="fragment" -->`). To reveal a single word instead, write it in HTML: `<strong class="fragment">word</strong>`.
 
 ## Layouts
 A slide's layout is set by its class, given in a comment at the top of the slide. `slides/03-layouts.md` has one example of each.
@@ -35,6 +35,7 @@ A slide's layout is set by its class, given in a comment at the top of the slide
 Notes:
 - Put `<!-- col -->` on its own line with a blank line above and below. Columns appear in the order written.
 - In `img-left`/`img-right` slides without `<!-- col -->`, the first image-only paragraph becomes the image column, wherever it is in the markdown.
+- Sequential reveal of images: to step through images while a list grows, write one slide per step as vertical slides (`--`) with the same layout class and the same title. Text and image then stay in the same place on every step, where they will be on the last one, rather than re-centring as the list grows. See "Sequential Reveal of Images" in `03-layouts.md`. Works for every column layout. The title must be exactly the same on every step: a slide with a different title (even one extra character) starts a new sequence. If the images differ in size, the image column is as tall as the tallest one and smaller images are centred in it.
 - Full-bleed background image (built into reveal.js): `<!-- .slide: data-background-image="images/photo.jpg" data-background-size="cover" -->`.
 - Always write alt text in `![alt text](...)`.
 

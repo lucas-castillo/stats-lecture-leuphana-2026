@@ -24,7 +24,7 @@ One slide per layout class
 ![Grey placeholder image](images/placeholder.svg)
 
 - Point one <!-- .element: class="fragment fade-in-then-semi-out" -->
-- Point two <!-- .element: class="fragment fade-in-then-semi-out" -->
+- **Point** two <!-- .element: class="fragment fade-in-then-semi-out" -->
 
 ---
 
@@ -34,6 +34,55 @@ One slide per layout class
 
 - Same text width as the image slides
 - The image column is left empty
+
+---
+
+<!-- .slide: class="img-right" -->
+
+## Sequential Reveal of Images
+
+![Placeholder bar chart, step 1 of 4: one more bar than the step before](images/placeholder-step1.svg)
+
+Press down: each vertical slide swaps the image and adds a point
+
+--
+
+<!-- .slide: class="img-right" -->
+
+## Sequential Reveal of Images
+
+![Placeholder bar chart, step 2 of 4: one more bar than the step before](images/placeholder-step2.svg)
+
+Press down: each vertical slide swaps the image and adds a point
+
+- First point
+
+--
+
+<!-- .slide: class="img-right" -->
+
+## Sequential Reveal of Images
+
+![Placeholder bar chart, step 3 of 4: one more bar than the step before](images/placeholder-step3.svg)
+
+Press down: each vertical slide swaps the image and adds a point
+
+- First point
+- Second point
+
+--
+
+<!-- .slide: class="img-right" -->
+
+## Sequential Reveal of Images
+
+![Placeholder bar chart, step 4 of 4: one more bar than the step before](images/placeholder-step4.svg)
+
+Press down: each vertical slide swaps the image and adds a point
+
+- First point
+- Second point
+- Text and image stay in place throughout
 
 ---
 

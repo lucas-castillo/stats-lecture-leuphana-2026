@@ -147,6 +147,19 @@ html.reveal-print .reveal .footer {
 .reveal .col > :first-child { margin-top: 0; }
 .reveal .col > :last-child  { margin-bottom: 0; }
 
+/* Sequential reveal (see alignSequences in index.html): the column's own content and hidden
+   copies from the other slides of the sequence share one grid cell: text at the top,
+   an image-only column centred */
+.reveal .col.sequence {
+  display: grid;
+  align-items: start;
+}
+.reveal .col.sequence.image-only { align-items: center; }
+.reveal .col.sequence > .layer { grid-area: 1 / 1; }
+.reveal .col.sequence > .ghost { visibility: hidden; }
+.reveal .layer > :first-child { margin-top: 0; }
+.reveal .layer > :last-child  { margin-bottom: 0; }
+
 .reveal .col img {
   display: block;
   width: 100%;
