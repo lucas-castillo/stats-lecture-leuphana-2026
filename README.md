@@ -62,7 +62,7 @@ The [chalkboard plugin](https://github.com/rajgoel/reveal.js-plugins/tree/master
 - Left mouse button draws, right button erases. Pick a colour from the palette on the left, or cycle with `X` / `Y`.
 - `Del` clears the current drawing; `Backspace` clears all drawings; `D` downloads them.
 
-`B` replaces reveal's usual "black screen" key; `.` still blacks out the screen. Drawings are kept until the browser tab is closed, so they survive a reload and are included in PDF export from the same tab (whiteboard pages only, after the slide they were opened on). Set `theme: 'chalkboard'` in `index.html` for a dark board.
+`B` replaces reveal's usual "black screen" key; `.` still blacks out the screen. Drawings stay with their slide while the page is open but are not saved: reloading the page clears them, and they are not in PDF export. To keep them, see the `storage` comment in `index.html`. Set `theme: 'chalkboard'` in `index.html` for a dark board.
 
 ## PDF export
 Open `http://localhost:8000/?print-pdf` in Chrome or Chromium and print to PDF (Layout: landscape, Margins: none, Background graphics: on).
