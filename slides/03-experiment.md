@@ -41,59 +41,9 @@ UG students who received course credit for participation.
 --
 
 ## Exclusion Criteria
-1. 2 authors checked if the practice audios were inaudible and exclude if we both think they are (42 audios, 97.6% agreement, $\kappa = 0.84$).
-1. Participants' random sequence **clearly** follows a strategy.
-1. Fewer than 50% of expected items. 
-1. *Flagged* comes-to-mind sequences that clearly follow a strategy. 
+1. 2 authors checked if the practice audios were inaudible and exclude if we both think they are (42 audios, 97.6% agreement, $\kappa = 0.84$). <!-- .element: class="fragment fade-in-then-semi-out" -->
+1. Participants' random sequence **clearly** follows a strategy. <!-- .element: class="fragment fade-in-then-semi-out" -->
+1. Fewer than 50% of expected items.  <!-- .element: class="fragment fade-in-then-semi-out" -->
+1. *Flagged* comes-to-mind sequences that clearly follow a strategy.  <!-- .element: class="fragment fade-in-then-semi-out" -->
 
  > After exclusion, data from 38 participants (90%) was considered. 15 participants were allocated to female heights (eight did the RG condition first), and 23 to male heights (15 did the RG condition first). <!-- .element: class="fragment fade-in-then-semi-out" -->
---
-
-<!-- .slide: class="figure" -->
-## Is this sequence random?
-![](../images/placeholder.svg)
-
-Dilbert Comic
-<!-- TODO -->
---
-<!-- .slide: class="img-right" -->
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/1.png)
-<!-- TODO: Make images bigger -->
-We consider the following measures:
---
-<!-- .slide: class="img-right" -->
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/2.png)
-
-We consider the following measures:
-- Repetitions
---
-<!-- .slide: class="img-right" -->
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/3.png)
-
-We consider the following measures:
-- Repetitions
-- Adjacencies
---
-<!-- .slide: class="img-right" -->
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/4.png)
-
-We consider the following measures:
-- Repetitions
-- Adjacencies
-- Turning Points
---
-
-<!-- .slide: class="img-right" -->
-
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/5.png)
-
-We consider the following measures:
-- Repetitions
-- Adjacencies
-- Turning Points
-- Distances

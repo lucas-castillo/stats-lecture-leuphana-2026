@@ -50,7 +50,7 @@ Venn diagram
 ---
 ## Agenda
 1. Conceptualization  <!-- .element: class="fragment fade-in-then-semi-out" -->
-1. Experiment & Hypotheses  <!-- .element: class="fragment fade-in-then-semi-out" -->
+1. Experiment  <!-- .element: class="fragment fade-in-then-semi-out" -->
 1. Analyses  <!-- .element: class="fragment fade-in-then-semi-out" -->
     - Descriptive Analyses
     - Confirmatory comparisons
