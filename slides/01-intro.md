@@ -1,6 +1,10 @@
+<!-- .slide: class="title" -->
+
 # Presentation Title
 
 Subtitle or author
+
+Venue · Date
 
 Note:
 Presenter notes go here. Only visible in speaker view (press S).
