@@ -104,6 +104,51 @@
       const notes = slide.querySelector(':scope > aside.notes');
       notes ? slide.insertBefore(columns, notes) : slide.append(columns);
     }
+
+    alignSequences();
+  }
+
+  // Sequential reveal: consecutive vertical slides with the same column layout and the same title
+  // (e.g. a list growing one item per slide, next to a changing image) keep text and image still.
+  // Each column gets hidden copies of the same column from the other slides, stacked in one grid
+  // cell, so every slide's column is as tall as the tallest version and content sits at its top.
+  function alignSequences() {
+    const key = slide => {
+      const layout = COLUMN_LAYOUTS.find(n => slide.classList.contains(n));
+      const title = slide.querySelector(':scope > h1, :scope > h2, :scope > h3');
+      return layout && slide.querySelector(':scope > .columns') ? `${layout}|${title ? title.textContent.trim() : ''}` : null;
+    };
+    for (const stack of document.querySelectorAll('.reveal .slides > section:has(> section)')) {
+      const runs = [];
+      let prev = null;
+      for (const slide of stack.querySelectorAll(':scope > section')) {
+        const k = key(slide);
+        if (k && k === prev) runs.at(-1).push(slide); else runs.push([slide]);
+        prev = k;
+      }
+      for (const run of runs.filter(r => r.length > 1)) {
+        const cols = run.map(s => [...s.querySelector(':scope > .columns').children]);
+        const originals = cols.map(own => own.map(col => col.cloneNode(true)));
+        cols.forEach((own, i) => own.forEach((col, j) => {
+          const layer = document.createElement('div');
+          layer.className = 'layer';
+          layer.append(...col.childNodes);
+          col.append(layer);
+          originals.forEach((other, k) => {
+            if (k === i || !other[j]) return;
+            const ghost = other[j].cloneNode(true);
+            ghost.className = 'layer ghost';
+            ghost.setAttribute('aria-hidden', 'true');
+            ghost.querySelectorAll('.fragment').forEach(el => el.classList.remove('fragment')); // no extra steps
+            ghost.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+            col.append(ghost);
+          });
+          col.classList.add('sequence');
+          // An image-only column centres its image, so a smaller image sits mid-column, not at the top
+          if (col.querySelector('.layer:not(.ghost) img') && !layer.textContent.trim()) col.classList.add('image-only');
+        }));
+      }
+    }
   }
 
   // Citations: [@key] or [@key1; @key2] become APA in-text citations; cited works go on a final References slide

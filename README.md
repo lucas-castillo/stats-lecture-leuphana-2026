@@ -35,6 +35,7 @@ A slide's layout is set by its class, given in a comment at the top of the slide
 Notes:
 - Put `<!-- col -->` on its own line with a blank line above and below. Columns appear in the order written.
 - In `img-left`/`img-right` slides without `<!-- col -->`, the first image-only paragraph becomes the image column, wherever it is in the markdown.
+- Sequential reveal of images: to step through images while a list grows, write one slide per step as vertical slides (`--`) with the same layout class and the same title. Text and image then stay in the same place on every step, where they will be on the last one, rather than re-centring as the list grows. See "Sequential Reveal of Images" in `03-layouts.md`. Works for every column layout. The title must be exactly the same on every step: a slide with a different title (even one extra character) starts a new sequence. If the images differ in size, the image column is as tall as the tallest one and smaller images are centred in it.
 - Full-bleed background image (built into reveal.js): `<!-- .slide: data-background-image="images/photo.jpg" data-background-size="cover" -->`.
 - Always write alt text in `![alt text](...)`.
 
