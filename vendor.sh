@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Download reveal.js, reveal.js-plugins (chalkboard) and citation-js into lib/ and point index.html at them,
+# Download reveal.js, reveal.js-plugins (chalkboard), citation-js and KaTeX into lib/ and point index.html at them,
 # so the talk works without an internet connection. Needs npm.
 set -euo pipefail
 cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-for pkg in reveal.js@5 reveal.js-plugins@4 citation-js@0.9; do
+for pkg in reveal.js@5 reveal.js-plugins@4 citation-js@0.9 katex@0.16; do
   name=${pkg%@*}
   tgz=$(npm pack "$pkg" --pack-destination "$tmp" --silent | tail -n1)
   rm -rf "lib/$name"

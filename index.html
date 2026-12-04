@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/zenburn.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4/chalkboard/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4/menu/font-awesome/css/all.css"> <!-- icons for the chalkboard's controls -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,7 +25,45 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4/chalkboard/plugin.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/citation-js@0.9/build/citation.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
   <script>
+  // Maths: $...$ inline, $$...$$ display (on its own lines, or inside a paragraph). Markdown would
+  // otherwise eat backslashes (\\, \{, \,) and read * and _ as emphasis, so the TeX is taken out
+  // before markdown sees it, kept in a data-tex attribute, and typeset with KaTeX in renderMath().
+  // A $ that is followed by a space, or a closing $ followed by a digit, is a plain dollar
+  // ("costs $5 and $10"); write \$ for a dollar sign anywhere else.
+  const decodeEntities = tex => tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const encodeAttr = tex => tex.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const mathSpan = (tex, display) => `<span class="math${display ? ' display' : ''}" data-tex="${encodeAttr(tex.trim())}"></span>`;
+  RevealMarkdown().marked.use({ extensions: [
+    { // $$ ... $$ as a block of its own: may span lines, even blank ones or ones starting with - or #
+      name: 'mathBlock', level: 'block',
+      start: src => { const m = src.match(/(?:^|\n) {0,3}\$\$/); return m ? m.index + m[0].indexOf('$') : undefined; },
+      tokenizer(src) {
+        const m = src.match(/^ {0,3}\$\$((?:\\[\s\S]|[^\\])+?)\$\$ *(?:\n+|$)/);
+        if (m) return { type: 'mathBlock', raw: m[0], tex: decodeEntities(m[1]) };
+      },
+      renderer: token => `<p>${mathSpan(token.tex, true)}</p>\n`
+    },
+    { // $$ ... $$ or $ ... $ inside a line
+      name: 'mathInline', level: 'inline',
+      start: src => { const i = src.indexOf('$'); return i < 0 ? undefined : i; },
+      tokenizer(src) {
+        const m = src.match(/^\$\$((?:\\[\s\S]|[^\\])+?)\$\$/) ||
+                  src.match(/^\$(?!\s)((?:\\[\s\S]|[^\\$])+?)(?<!\s)\$(?!\d)/);
+        if (m) return { type: 'mathInline', raw: m[0], tex: decodeEntities(m[1]), display: m[0].startsWith('$$') };
+      },
+      renderer: token => mathSpan(token.tex, token.display)
+    }
+  ]});
+
+  function renderMath() {
+    for (const el of document.querySelectorAll('.reveal .slides .math[data-tex]')) {
+      // Mistakes show as red TeX on the slide (hover for the error) instead of stopping the talk
+      katex.render(el.dataset.tex, el, { displayMode: el.classList.contains('display'), throwOnError: false });
+    }
+  }
+
   // Layouts: the slide class (<!-- .slide: class="..." -->) picks the arrangement
   const COLUMN_LAYOUTS = ['cols', 'img-left', 'img-right', 'wide-left', 'wide-right', 'three-col'];
   const CENTRED_LAYOUTS = ['title', 'section', 'statement', 'quote'];
@@ -223,7 +262,7 @@
   // backgrounds, numbers, the URL hash position and PDF pages, so the generated slides are included
   const RevealTemplate = {
     id: 'template',
-    init: async () => { wholeItemFragments(); applyLayouts(); await applyCitations(); }
+    init: async () => { wholeItemFragments(); renderMath(); applyLayouts(); await applyCitations(); }
   };
 
   Reveal.initialize({

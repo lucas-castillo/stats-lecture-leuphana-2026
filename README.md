@@ -52,6 +52,13 @@ The bottom of the screen is kept empty, because people at the back often can't s
 
 Colours, heading sizes and fonts are CSS variables at the top of `style.css`. `palette.txt` explains which colour to use for what (including charts). Bold text is the accent colour. Keep the accent for bold or large text, because it is too light for regular-weight body text.
 
+## Maths
+Write LaTeX between dollar signs, typeset with [KaTeX](https://katex.org/docs/supported). See the "Maths" slide in `02-content.md`.
+- Inline: `$\kappa$`, `$x_i^2$`.
+- Display (centred, on its own line): `$$ ... $$`, either on one line or with `$$` on lines of their own around a multi-line equation such as `\begin{aligned} ... \end{aligned}`.
+
+Write the TeX exactly as in LaTeX: markdown does not touch it, so `\\`, `\{`, `*` and `_` need no escaping. A `$` followed by a space, or a closing `$` followed by a digit, is a plain dollar ("costs $5 and $10"); otherwise write `\$` for a dollar sign. A TeX mistake shows in red on the slide; hover over it for the error. Maths in code blocks is left as typed.
+
 ## Citations
 To cite, add entries to `references.bib` and write `[@key]` (or `[@key1; @key2]`) in a slide. This shows as an APA 7 in-text citation, e.g. (Tversky & Kahneman, 1974), and a References slide listing all cited works is added at the end automatically. Unknown keys are left as typed and a warning appears in the browser console.
 
@@ -68,4 +75,4 @@ The [chalkboard plugin](https://github.com/rajgoel/reveal.js-plugins/tree/master
 Open `http://localhost:8000/?print-pdf` in Chrome or Chromium and print to PDF (Layout: landscape, Margins: none, Background graphics: on).
 
 ## Presenting offline
-reveal.js, the chalkboard plugin and citation-js load from a CDN, which needs an internet connection. Run `./vendor.sh` (needs npm) to download them into `lib/` and point `index.html` at the local copies.
+reveal.js, the chalkboard plugin, citation-js and KaTeX load from a CDN, which needs an internet connection. Run `./vendor.sh` (needs npm) to download them into `lib/` and point `index.html` at the local copies.
