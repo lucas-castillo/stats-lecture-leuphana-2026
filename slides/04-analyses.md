@@ -106,10 +106,61 @@ We consider the following measures:
 
 |name           | mean|   sd| expected| df|      t|p        |
 |:--------------|----:|----:|--------:|--:|------:|:--------|
-|Repetitions    | 0.03| 0.05|     0.04| 65|  -1.23|0.22     |
-|Adjacencies    | 0.26| 0.16|     0.08| 65|   9.36|p < .001 |
-|Turning Points | 0.44| 0.10|     0.63| 65| -15.45|p < .001 |
-|Distances      | 8.31| 6.09|    13.90| 65|  -7.50|p < .001 |
+|Repetitions    | 0.03| 0.05|     0.04| 65|  -1.14|0.26     |
+|Adjacencies    | 0.26| 0.16|     0.08| 65|   7.44|p < .001 |
+|Turning Points | 0.44| 0.10|     0.63| 65| -12.54|p < .001 |
+|Distances      | 8.31| 6.09|    13.90| 65|  -6.06|p < .001 |
 
 </div>
 
+Independence of errors? <!-- .element: class="fragment fade-in-then-semi-out" -->
+
+In this analysis I get one measure per participant (avg. score across 2 sequences) before the analysis. <!-- .element: class="fragment fade-in-then-semi-out" -->
+
+--
+
+<!-- .slide: class="figure" -->
+
+## Are the two conditions different?
+
+![](../code/rg-norg/analysis/talk_plots/comparisons/1.png)
+
+--
+
+<!-- .slide: class="figure" -->
+
+## Are the two conditions different?
+
+![](../code/rg-norg/analysis/talk_plots/comparisons/0.png)
+
+*Group Level Differences between conditions (dashed line = expectations from randomness)*
+
+--
+
+<!-- .slide: class="figure" -->
+
+## Are the two conditions different?
+
+![](../code/rg-norg/analysis/talk_plots/comparisons/4.png)
+
+*Per-participant differences between conditions (dashed line = expectations from randomness)*
+
+--
+
+## Are the two conditions different?
+
+**Paired-samples t.test** <!-- .element: class="fragment fade-in-then-semi-out" -->
+
+<div class="fragment">
+
+
+|measure        | CTM_M| CTM_SD| RG_M| RG_SD| df|     t|    p|
+|:--------------|-----:|-----:|----:|----:|--:|-----:|----:|
+|Repetitions    |  0.04|  0.06| 0.03| 0.04| 29| -0.56| 0.58|
+|Adjacencies    |  0.27|  0.17| 0.26| 0.15| 29| -1.57| 0.13|
+|Turning Points |  0.43|  0.11| 0.44| 0.09| 29|  1.05| 0.30|
+|Distances      |  8.33|  6.04| 8.30| 6.21| 29|  1.49| 0.15|
+
+</div>
+
+**We cannot reject the null hypothesis** <!-- .element: class="fragment fade-in-then-semi-out" -->

@@ -23,7 +23,7 @@
 ## Instructions
 ![](../images/women-paper.png)
 
-*A photographer takes a picture of 10,000 (men/women). They each write their name on a piece of paper.*
+*A photographer takes a picture of 10,000 (men/women). They each write their height on a piece of paper.*
 --
 
 ## Two Conditions (order random)
@@ -40,7 +40,7 @@ UG students who received course credit for participation.
 
 --
 
-## Exclusion Criteria
+## Pre-registered Exclusion Criteria
 1. 2 authors checked if the practice audios were inaudible and exclude if we both think they are (42 audios, 97.6% agreement, $\kappa = 0.84$). <!-- .element: class="fragment fade-in-then-semi-out" -->
 1. Participants' random sequence **clearly** follows a strategy. <!-- .element: class="fragment fade-in-then-semi-out" -->
 1. Fewer than 50% of expected items.  <!-- .element: class="fragment fade-in-then-semi-out" -->
