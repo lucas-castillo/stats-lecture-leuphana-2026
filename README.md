@@ -55,8 +55,17 @@ Colours, heading sizes and fonts are CSS variables at the top of `style.css`. `p
 ## Citations
 To cite, add entries to `references.bib` and write `[@key]` (or `[@key1; @key2]`) in a slide. This shows as an APA 7 in-text citation, e.g. (Tversky & Kahneman, 1974), and a References slide listing all cited works is added at the end automatically. Unknown keys are left as typed and a warning appears in the browser console.
 
+## Drawing on slides (chalkboard)
+The [chalkboard plugin](https://github.com/rajgoel/reveal.js-plugins/tree/master/chalkboard) lets you draw during the talk:
+- `C`: draw on the current slide (press again to stop). Drawings stay with that slide.
+- `B`: open a blank whiteboard over the slide (press again to close). Use the arrows on the right for more boards.
+- Left mouse button draws, right button erases. Pick a colour from the palette on the left, or cycle with `X` / `Y`.
+- `Del` clears the current drawing; `Backspace` clears all drawings; `D` downloads them.
+
+`B` replaces reveal's usual "black screen" key; `.` still blacks out the screen. Drawings are kept until the browser tab is closed, so they survive a reload and are included in PDF export from the same tab (whiteboard pages only, after the slide they were opened on). Set `theme: 'chalkboard'` in `index.html` for a dark board.
+
 ## PDF export
 Open `http://localhost:8000/?print-pdf` in Chrome or Chromium and print to PDF (Layout: landscape, Margins: none, Background graphics: on).
 
 ## Presenting offline
-reveal.js and citation-js load from a CDN, which needs an internet connection. Run `./vendor.sh` (needs npm) to download them into `lib/` and point `index.html` at the local copies.
+reveal.js, the chalkboard plugin and citation-js load from a CDN, which needs an internet connection. Run `./vendor.sh` (needs npm) to download them into `lib/` and point `index.html` at the local copies.
