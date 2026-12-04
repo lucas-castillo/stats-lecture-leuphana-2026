@@ -187,7 +187,24 @@
   // nearest element before it, so in "- **Point** two <!-- .element: class="fragment" -->" only the
   // bold word became the fragment. A fragment comment that ends an item or paragraph now applies to all of it
   function wholeItemFragments() {
+    const marked = Reveal.getPlugin('markdown').marked;
+    const isBlock = n => /^(UL|OL|P|DIV|PRE|BLOCKQUOTE|TABLE|H[1-6])$/.test(n.nodeName);
     for (const block of document.querySelectorAll('.reveal .slides li, .reveal .slides p')) {
+      // Comment first ("- <!-- .element: ... --> text"): the plugin already gave the attributes to the
+      // whole item, but markdown read that line as raw HTML, so **bold** etc. were left as typed:
+      // render the rest of the line as markdown now
+      const first = [...block.childNodes].find(n => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim()));
+      if (first && first.nodeType === Node.COMMENT_NODE) {
+        const rest = [];
+        for (let n = first.nextSibling; n && !isBlock(n); n = n.nextSibling) rest.push(n);
+        const holder = document.createElement('div');
+        holder.append(...rest);
+        const rendered = document.createElement('div');
+        rendered.innerHTML = ' ' + marked.parseInline(holder.innerHTML.trim()) + ' ';
+        first.after(...rendered.childNodes);
+        continue;
+      }
+
       const last = [...block.childNodes].filter(n => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim())).at(-1);
       if (!last || last.nodeType !== Node.COMMENT_NODE) continue;
       let el = last.previousSibling;
