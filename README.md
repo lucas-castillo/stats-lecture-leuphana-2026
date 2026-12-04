@@ -59,6 +59,8 @@ Write LaTeX between dollar signs, typeset with [KaTeX](https://katex.org/docs/su
 
 Write the TeX exactly as in LaTeX: markdown does not touch it, so `\\`, `\{`, `*` and `_` need no escaping. A `$` followed by a space, or a closing `$` followed by a digit, is a plain dollar ("costs $5 and $10"); otherwise write `\$` for a dollar sign. A TeX mistake shows in red on the slide; hover over it for the error. Maths in code blocks is left as typed.
 
+Fragments work as for any other text: put `<!-- .element: class="fragment" -->` at the end (or start) of the line, or on the line right after a `$$ ... $$` block. Inside an HTML block such as `<div class="fragment">`, leave a blank line after the opening tag and before the closing one, or the maths (like any markdown there) is left as typed.
+
 ## Citations
 To cite, add entries to `references.bib` and write `[@key]` (or `[@key1; @key2]`) in a slide. This shows as an APA 7 in-text citation, e.g. (Tversky & Kahneman, 1974), and a References slide listing all cited works is added at the end automatically. Unknown keys are left as typed and a warning appears in the browser console.
 
