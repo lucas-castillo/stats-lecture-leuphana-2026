@@ -180,11 +180,30 @@
     }
   }
 
+  // Fragments on whole list items / paragraphs: the markdown plugin gives an .element comment to the
+  // nearest element before it, so in "- **Point** two <!-- .element: class="fragment" -->" only the
+  // bold word became the fragment. A fragment comment that ends an item or paragraph now applies to all of it
+  function wholeItemFragments() {
+    for (const block of document.querySelectorAll('.reveal .slides li, .reveal .slides p')) {
+      const last = [...block.childNodes].filter(n => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim())).at(-1);
+      if (!last || last.nodeType !== Node.COMMENT_NODE) continue;
+      let el = last.previousSibling;
+      while (el && (el.nodeType !== Node.ELEMENT_NODE || el.nodeName === 'BR')) el = el.previousSibling;
+      if (!el || el.nodeName === 'IMG' || !el.classList.contains('fragment') || block.classList.contains('fragment')) continue;
+      block.classList.add(...el.classList);
+      el.removeAttribute('class');
+      if (el.hasAttribute('data-fragment-index')) {
+        block.setAttribute('data-fragment-index', el.getAttribute('data-fragment-index'));
+        el.removeAttribute('data-fragment-index');
+      }
+    }
+  }
+
   // Runs after RevealMarkdown (plugins initialise in order) and before reveal builds slide
   // backgrounds, numbers, the URL hash position and PDF pages, so the generated slides are included
   const RevealTemplate = {
     id: 'template',
-    init: async () => { applyLayouts(); await applyCitations(); }
+    init: async () => { wholeItemFragments(); applyLayouts(); await applyCitations(); }
   };
 
   Reveal.initialize({

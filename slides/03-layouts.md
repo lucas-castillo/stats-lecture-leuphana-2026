@@ -24,7 +24,7 @@ One slide per layout class
 ![Grey placeholder image](images/placeholder.svg)
 
 - Point one <!-- .element: class="fragment fade-in-then-semi-out" -->
-- Point two <!-- .element: class="fragment fade-in-then-semi-out" -->
+- **Point** two <!-- .element: class="fragment fade-in-then-semi-out" -->
 
 ---
 

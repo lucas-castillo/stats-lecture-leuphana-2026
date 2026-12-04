@@ -9,7 +9,7 @@ Create slides in `slides/*.md` files and list each file in `index.html`. Within 
 
 Add speaker notes prefaced by "Note:" (see `01-intro.md`); press S for speaker view.
 
-To add fragments, put `<!-- .element: class="fragment" -->` after the element (see `01-intro.md`). I use "fade-in-then-semi-out" to govern the fragment behaviour, but this is not needed.
+To add fragments, put `<!-- .element: class="fragment" -->` after the element (see `01-intro.md`). I use "fade-in-then-semi-out" to govern the fragment behaviour, but this is not needed. A fragment comment at the end of a list item or paragraph reveals the whole item, even if it contains bold, italics or links (`- **Point** two <!-- .element: class="fragment" -->`). To reveal a single word instead, write it in HTML: `<strong class="fragment">word</strong>`.
 
 ## Layouts
 A slide's layout is set by its class, given in a comment at the top of the slide. `slides/03-layouts.md` has one example of each.
