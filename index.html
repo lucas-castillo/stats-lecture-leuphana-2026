@@ -56,6 +56,14 @@
           const img = p.nodeName === 'IMG' ? p : p.firstElementChild;
           if (p !== img) p.replaceWith(img);
           img.classList.add('r-stretch');
+          // reveal sizes r-stretch against the full slide width, ignoring the --safe-side padding:
+          // whenever it resizes the image, shrink it (keeping the aspect ratio) to the content width
+          new MutationObserver(() => {
+            const s = getComputedStyle(slide);
+            const max = Reveal.getConfig().width - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+            const w = parseFloat(img.style.width), h = parseFloat(img.style.height);
+            if (w > max) { img.style.width = max + 'px'; img.style.height = h * max / w + 'px'; }
+          }).observe(img, { attributes: true, attributeFilter: ['style'] });
           const next = img.nextElementSibling;
           if (next && next.nodeName === 'P' && next.children.length === 1 &&
               next.firstElementChild.nodeName === 'EM' && next.textContent.trim() === next.firstElementChild.textContent.trim()) {
