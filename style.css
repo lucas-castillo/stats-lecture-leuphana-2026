@@ -14,7 +14,7 @@
   --c-5: #c96a9a; --c-6: #4f8f2f; --c-7: #7656c9; --c-8: #c8453f;
 
   /* Section divider slides */
-  --c-section-bg: #2a76dd;
+  --c-section-bg: var(--c-accent-dark);
   --c-section-text: #ffffff;
 
   /* Type scale */
