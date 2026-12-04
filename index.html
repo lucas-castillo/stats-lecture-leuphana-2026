@@ -5,6 +5,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/zenburn.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4/chalkboard/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4/menu/font-awesome/css/all.css"> <!-- icons for the chalkboard's controls -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,6 +22,7 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/markdown/markdown.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4/chalkboard/plugin.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/citation-js@0.9/build/citation.min.js"></script>
   <script>
   // Layouts: the slide class (<!-- .slide: class="..." -->) picks the arrangement
@@ -234,7 +237,12 @@
     slideNumber: 'c/t',
     progress: true,
     markdown: { verticalSeparator: '\r?\n--\r?\n' },
-    plugins: [RevealMarkdown, RevealTemplate, RevealNotes, RevealHighlight]
+    chalkboard: {
+      theme: 'whiteboard',  // or 'chalkboard' for a dark board
+      transition: 0,        // matches transition: 'none' above
+      storage: 'chalkboard-' + location.pathname // drawings survive a reload and go into PDF export
+    },
+    plugins: [RevealMarkdown, RevealTemplate, RevealNotes, RevealHighlight, RevealChalkboard]
   });
   document.querySelector('.reveal').addEventListener('load', () => Reveal.layout(), true);</script>
 </body>
