@@ -8,24 +8,101 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="reveal"><div class="slides">
-    <!-- <section data-markdown="slides/01-intro.md"></section> -->
+  <div class="reveal">
+    <!-- Footer shown on every slide except title/section ones; delete it to have no footer -->
+    <div class="footer">Author Name · Talk Title</div>
+    <div class="slides">
+    <section data-markdown="slides/01-intro.md"></section>
     <section data-markdown="slides/02-concept.md"></section>
-    <!-- <section data-markdown="slides/03-experiment.md"></section> -->
-    <!-- <section data-markdown="slides/04-analyses.md"></section> -->
-    <!-- <section data-markdown="slides/05-publication.md"></section> -->
+    <section data-markdown="slides/03-experiment.md"></section>
+    <section data-markdown="slides/04-analyses.md"></section>
+    <section data-markdown="slides/04-publication.md"></section>
+    <section data-markdown="slides/03-layouts.md"></section>
   </div></div>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/markdown/markdown.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/citation-js@0.9/build/citation.min.js"></script>
-  <script>Reveal.initialize({
-    transition: 'none', // 'fade' or 'none'
-    markdown: { verticalSeparator: '\r?\n--\r?\n' },
-    plugins: [RevealMarkdown, RevealNotes, RevealHighlight]
-  }).then(async () => {
-    // Citations: [@key] or [@key1; @key2] become APA in-text citations; cited works go on a final References slide
+  <script>
+  // Layouts: the slide class (<!-- .slide: class="..." -->) picks the arrangement
+  const COLUMN_LAYOUTS = ['cols', 'img-left', 'img-right', 'wide-left', 'wide-right', 'three-col'];
+  const CENTRED_LAYOUTS = ['title', 'section', 'statement', 'quote'];
+
+  function applyLayouts() {
+    const isImageOnly = el => el.nodeType === Node.ELEMENT_NODE &&
+      (el.nodeName === 'IMG' || (el.nodeName === 'P' && el.children.length === 1 &&
+        el.firstElementChild.nodeName === 'IMG' && !el.textContent.trim()));
+
+    for (const slide of document.querySelectorAll('.reveal .slides section')) {
+      const has = names => names.some(n => slide.classList.contains(n));
+
+      // Vertically centred slides (reveal honours a per-slide "center" class)
+      if (has(CENTRED_LAYOUTS)) slide.classList.add('center');
+      // Hide the footer on cover and divider slides (reveal puts data-state values on the page as classes)
+      const states = [slide.dataset.state];
+      if (has(['title', 'section'])) states.push('no-footer');
+      if (slide.classList.contains('section')) states.push('on-accent');
+      if (states.length > 1) slide.dataset.state = states.filter(Boolean).join(' ');
+      if (slide.classList.contains('section') && !slide.hasAttribute('data-background-color')) {
+        slide.setAttribute('data-background-color',
+          getComputedStyle(document.documentElement).getPropertyValue('--c-section-bg').trim());
+      }
+
+      // figure: first image fills the space under the title; an *italic* paragraph after it is the caption
+      if (slide.classList.contains('figure')) {
+        const p = [...slide.children].find(isImageOnly);
+        if (p) {
+          const img = p.nodeName === 'IMG' ? p : p.firstElementChild;
+          if (p !== img) p.replaceWith(img);
+          img.classList.add('r-stretch');
+          const next = img.nextElementSibling;
+          if (next && next.nodeName === 'P' && next.children.length === 1 &&
+              next.firstElementChild.nodeName === 'EM' && next.textContent.trim() === next.firstElementChild.textContent.trim()) {
+            next.classList.add('caption');
+          }
+        }
+      }
+
+      // Column layouts: everything after the title goes into .columns > .col
+      if (!has(COLUMN_LAYOUTS) || slide.querySelector(':scope > .columns')) continue;
+      const nodes = [...slide.childNodes].filter(n =>
+        !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim()) &&
+        !(n.nodeName === 'ASIDE' && n.classList.contains('notes')) &&
+        !(n.nodeType === Node.COMMENT_NODE && n.data.trim() !== 'col')); // .slide: comments are emptied by the markdown plugin
+      if (nodes[0] && /^H[1-6]$/.test(nodes[0].nodeName)) nodes.shift();
+
+      const isMarker = n => n.nodeType === Node.COMMENT_NODE && n.data.trim() === 'col';
+      let groups;
+      if (nodes.some(isMarker)) {
+        // Explicit columns, in the order written: split at <!-- col -->
+        groups = [[]];
+        for (const n of nodes) isMarker(n) ? groups.push([]) : groups.at(-1).push(n);
+      } else if (has(['img-left', 'img-right'])) {
+        // Implicit: the first image-only paragraph is the image column (or an empty column if none)
+        const img = nodes.find(isImageOnly);
+        const image = img ? [img] : [];
+        const text = nodes.filter(n => n !== img);
+        groups = slide.classList.contains('img-left') ? [image, text] : [text, image];
+      } else {
+        groups = [nodes];
+      }
+
+      const columns = document.createElement('div');
+      columns.className = 'columns';
+      for (const group of groups) {
+        const col = document.createElement('div');
+        col.className = 'col';
+        col.append(...group.filter(n => !isMarker(n)));
+        columns.append(col);
+      }
+      const notes = slide.querySelector(':scope > aside.notes');
+      notes ? slide.insertBefore(columns, notes) : slide.append(columns);
+    }
+  }
+
+  // Citations: [@key] or [@key1; @key2] become APA in-text citations; cited works go on a final References slide
+  async function applyCitations() {
     const bib = new (require('citation-js'))(await (await fetch('references.bib')).text());
     const known = new Set(bib.data.map(entry => entry.id));
     const cited = new Set();
@@ -50,8 +127,28 @@
     if (cited.size) {
       const refs = bib.format('bibliography', { template: 'apa', format: 'html', entry: [...cited] });
       document.querySelector('.slides').insertAdjacentHTML('beforeend', `<section class="references"><h2>References</h2>${refs}</section>`);
-      Reveal.sync();
     }
+  }
+
+  // Runs after RevealMarkdown (plugins initialise in order) and before reveal builds slide
+  // backgrounds, numbers, the URL hash position and PDF pages, so the generated slides are included
+  const RevealTemplate = {
+    id: 'template',
+    init: async () => { applyLayouts(); await applyCitations(); }
+  };
+
+  Reveal.initialize({
+    transition: 'none', // 'fade' or 'none'
+    backgroundTransition: 'none', // match transition, or slides with a background image/colour still fade
+    width: 1280,        // 16:9 slides fill modern screens and projectors
+    height: 720,
+    margin: 0,          // spacing comes from --safe-* in style.css
+    center: false,      // titles at the same height on every slide; title/section/statement/quote re-centre
+    hash: true,         // reload stays on the current slide
+    slideNumber: 'c/t',
+    progress: true,
+    markdown: { verticalSeparator: '\r?\n--\r?\n' },
+    plugins: [RevealMarkdown, RevealTemplate, RevealNotes, RevealHighlight]
   });
   document.querySelector('.reveal').addEventListener('load', () => Reveal.layout(), true);</script>
 </body>

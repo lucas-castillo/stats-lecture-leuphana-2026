@@ -1,18 +1,61 @@
-Serve with 
+Serve with
 
 ```python3 -m http.server```
 
-and then access `http://localhost:8000`. 
+and then access `http://localhost:8000`. The URL keeps the slide number (`#/5`), so reloading stays on the slide you are editing.
 
 ## Authoring slides
-Create slides in `slides/*.md` files. Within a `.md` file, separate slides with `---`. You can nest slides by separating them with `--` instead. 
+Create slides in `slides/*.md` files and list each file in `index.html`. Within a `.md` file, separate slides with `---`. You can nest slides vertically by separating them with `--` instead.
 
-Add speaker notes prefaced by "Note:" (see `intro.md`). 
+Add speaker notes prefaced by "Note:" (see `01-intro.md`); press S for speaker view.
 
-To add images, two possible layouts (img left or img right). Add a comment stating the slide class as "img-left" or "img-right", then add title, image, text (in that order irrespective of slide type). 
+To add fragments, put `<!-- .element: class="fragment" -->` after the element (see `01-intro.md`). I use "fade-in-then-semi-out" to govern the fragment behaviour, but this is not needed.
 
-To add fragments, use class fragment on the element (see `intro.md`). I use "fade-in-then-semi-out" to govern the fragment behaviour, but this is not needed. 
+## Layouts
+A slide's layout is set by its class, given in a comment at the top of the slide. `slides/03-layouts.md` has one example of each.
 
-The `.vscode/` folder contains snippets to accelerate slide creation. Pressing Tab after writing "lay" will autocomplete the slide layout class for images. Tab after "fr" will make the fragment comment. 
+```markdown
+<!-- .slide: class="img-right" -->
+```
 
+| Class | Layout | Markdown after the class comment |
+|---|---|---|
+| *(none)* | Title at the top, content below | `## Title`, then content |
+| `title` | Cover or closing slide, vertically centred | `# Title`, then subtitle / author / date paragraphs |
+| `section` | Section divider on an accent background | `# Section name`, optional line below |
+| `img-right` / `img-left` | Text column plus image column, text centred against the image | `## Title`, `![alt](img)`, then text. Leave the image out to keep the text at the same width as on image slides |
+| `cols` | Two columns | `## Title`, column 1, `<!-- col -->`, column 2 |
+| `three-col` | Three columns | as `cols`, with two `<!-- col -->` markers |
+| `wide-left` / `wide-right` | Two columns, 2:1 / 1:2 | as `cols` |
+| `figure` | One image filling the slide under the title | `## Title`, `![alt](img)`, optional `*Caption*` paragraph |
+| `statement` | One big centred sentence | a single paragraph |
+| `quote` | Large quotation with attribution | `> quote`, then an `Author, Year` paragraph |
+| `small` | Smaller text, for dense slides | combine with others: `class="cols small"` |
+
+Notes:
+- Put `<!-- col -->` on its own line with a blank line above and below. Columns appear in the order written.
+- In `img-left`/`img-right` slides without `<!-- col -->`, the first image-only paragraph becomes the image column, wherever it is in the markdown.
+- Full-bleed background image (built into reveal.js): `<!-- .slide: data-background-image="images/photo.jpg" data-background-size="cover" -->`.
+- Always write alt text in `![alt text](...)`.
+
+The `.vscode/` folder contains snippets. Press Tab after typing:
+- `lay` to pick a layout class;
+- `col` for a column break;
+- `bg` for a background image;
+- `fr` for a fragment.
+
+## Look and feel
+The footer (bottom left) is set in `index.html`: edit the text in `<div class="footer">`, or delete that line to have no footer. It is hidden on `title` and `section` slides and in PDF export.
+
+The bottom of the screen is kept empty, because people at the back often can't see it. The footer, slide number and arrows sit above this empty band, and slide content stops above the footer. Change the sizes with `--safe-top`, `--safe-bottom` and `--safe-side` in `style.css`, in slide pixels. Slides are 16:9 (1280×720, set in `index.html`), so they fill a 16:9 screen edge to edge. On screens of another shape, the slide is scaled to fit and centred, which leaves empty bands on two sides.
+
+Colours, heading sizes and fonts are CSS variables at the top of `style.css`. `palette.txt` explains which colour to use for what (including charts). Bold text is the accent colour. Keep the accent for bold or large text, because it is too light for regular-weight body text.
+
+## Citations
 To cite, add entries to `references.bib` and write `[@key]` (or `[@key1; @key2]`) in a slide. This shows as an APA 7 in-text citation, e.g. (Tversky & Kahneman, 1974), and a References slide listing all cited works is added at the end automatically. Unknown keys are left as typed and a warning appears in the browser console.
+
+## PDF export
+Open `http://localhost:8000/?print-pdf` in Chrome or Chromium and print to PDF (Layout: landscape, Margins: none, Background graphics: on).
+
+## Presenting offline
+reveal.js and citation-js load from a CDN, which needs an internet connection. Run `./vendor.sh` (needs npm) to download them into `lib/` and point `index.html` at the local copies.

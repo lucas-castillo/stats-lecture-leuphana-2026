@@ -1,8 +1,18 @@
 {
-  "Image layout": {
+  "Slide layout": {
     "scope": "markdown",
     "prefix": "lay",
-    "body": "<!-- .slide: class=\"${1|img-right,img-left|}\" -->"
+    "body": "<!-- .slide: class=\"${1|img-right,img-left,cols,three-col,wide-left,wide-right,figure,title,section,statement,quote,small|}\" -->"
+  },
+  "Column break": {
+    "scope": "markdown",
+    "prefix": "col",
+    "body": "\n<!-- col -->\n"
+  },
+  "Background image": {
+    "scope": "markdown",
+    "prefix": "bg",
+    "body": "<!-- .slide: data-background-image=\"${1:images/}\" data-background-size=\"${2|cover,contain|}\" -->"
   },
   "Fragment": {
     "scope": "markdown",
