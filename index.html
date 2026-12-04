@@ -243,7 +243,8 @@
     chalkboard: {
       theme: 'whiteboard',  // or 'chalkboard' for a dark board
       transition: 0,        // matches transition: 'none' above
-      storage: 'chalkboard-' + location.pathname // drawings survive a reload and go into PDF export
+      // Drawings are not saved: they are lost on reload. To keep them for the browser tab
+      // (and include whiteboard pages in PDF export), add: storage: 'chalkboard-' + location.pathname
     },
     plugins: [RevealMarkdown, RevealTemplate, RevealNotes, RevealHighlight, RevealChalkboard]
   });
