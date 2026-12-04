@@ -35,3 +35,4 @@ f(x) &= (x + 1)^2 \\
      &= x^2 + 2x + 1
 \end{aligned}
 $$
+<!-- .element: class="fragment" -->

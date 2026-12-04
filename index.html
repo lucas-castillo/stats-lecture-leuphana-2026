@@ -37,7 +37,8 @@
   // ("costs $5 and $10"); write \$ for a dollar sign anywhere else.
   const decodeEntities = tex => tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   const encodeAttr = tex => tex.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const mathSpan = (tex, display) => `<span class="math${display ? ' display' : ''}" data-tex="${encodeAttr(tex.trim())}"></span>`;
+  // Marked with data attributes, not a class: a fragment comment after the maths replaces its class
+  const mathSpan = (tex, display) => `<span data-math="${display ? 'display' : 'inline'}" data-tex="${encodeAttr(tex.trim())}"></span>`;
   RevealMarkdown().marked.use({ extensions: [
     { // $$ ... $$ as a block of its own: may span lines, even blank ones or ones starting with - or #
       name: 'mathBlock', level: 'block',
@@ -61,9 +62,9 @@
   ]});
 
   function renderMath() {
-    for (const el of document.querySelectorAll('.reveal .slides .math[data-tex]')) {
+    for (const el of document.querySelectorAll('.reveal .slides [data-math]')) {
       // Mistakes show as red TeX on the slide (hover for the error) instead of stopping the talk
-      katex.render(el.dataset.tex, el, { displayMode: el.classList.contains('display'), throwOnError: false });
+      katex.render(el.dataset.tex, el, { displayMode: el.dataset.math === 'display', throwOnError: false });
     }
   }
 
