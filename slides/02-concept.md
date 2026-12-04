@@ -1,6 +1,8 @@
+<!-- .slide: class="section" -->
+
 # Conceptualization
 
-*(Press ↓ for slides in section; → for next section)*
+(Press ↓ for slides in section; → for next section)
 
 --
 
@@ -19,17 +21,19 @@
 
 ## Random Generation Task
 
-- Write 11 digits (from 0 to 9), as per the instructions before.  <!-- .element: class="fragment fade-in-then-semi-out" -->
-- Compute the difference between consecutive items; e.g. 1,4,8,2 is 3, 4, -6 <!-- .element: class="fragment fade-in-then-semi-out" -->
-- Count how many zeroes you have in your differences  <!-- .element: class="fragment fade-in-then-semi-out" -->
-- Raise your hand if you have one zero or more.  <!-- .element: class="fragment fade-in-then-semi-out" -->
-- I expect fewer repetitions than a random sequence would have <!-- .element: class="fragment fade-in-then-semi-out" style="color:red" -->
+-  <!-- .element: class="fragment fade-in-then-semi-out" --> Write 11 digits (from 0 to 9), as per the instructions before.
+-  <!-- .element: class="fragment fade-in-then-semi-out" --> Compute the difference between consecutive items; e.g. 1,4,8,2 is *3, 4, -6*
+-  <!-- .element: class="fragment fade-in-then-semi-out" --> Count how many zeroes you have in your differences
+-  <!-- .element: class="fragment fade-in-then-semi-out" --> Raise your hand if you have one zero or more.
+- <!-- .element: class="fragment fade-in-then-semi-out" style="color:var(--c-accent)" --> I expect fewer repetitions than a random sequence would have 
 --
 
 ## Repetition Avoidance
 - People don't repeat often enough. 
 - The probability of having at least one repetition is 65%
-    > `p.rep <- 1 - pbinom(q = 0, size = 10, prob = .1)`  <!-- .element: style="font-size:.5em" -->
+  > ```r
+    p.rep <- 1 - pbinom(q = 0, size = 10, prob = .1)
+    ```
 
 --
 ## Repetition Avoidance
@@ -55,46 +59,21 @@
 
 --
 
-<!-- .slide: class="img-right" -->
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/1.png)
+## Why care?
+-  <!-- .element: class="fragment fade-in-then-semi-out" --> Deviations from randomness tell us something about mental processes 
+-  <!-- .element: class="fragment fade-in-then-semi-out" --> Mental processes are the same you are going to use elsewhere [@miyake2000UnityDiversityExecutive]
+-  <!-- .element: class="fragment fade-in-then-semi-out" --> Different behaviour in severe mental illness [@salame2007InhibitionInappropriateResponses;@geisseler2016RandomNumberGeneration]
+-  <!-- .element: class="fragment fade-in-then-semi-out" --> **Controlled task** where to test different theories
 
-We consider the following measures:
 --
-<!-- .slide: class="img-right" -->
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/2.png)
+## Cut to the chase, Lucas...
 
-We consider the following measures:
-- Repetitions
---
-<!-- .slide: class="img-right" -->
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/3.png)
+Yes, sorry! Here we will care about the following: <!-- .element: class="fragment fade-in-then-semi-out" --> 
 
-We consider the following measures:
-- Repetitions
-- Adjacencies
---
-<!-- .slide: class="img-right" -->
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/4.png)
-
-We consider the following measures:
-- Repetitions
-- Adjacencies
-- Turning Points
 --
 
-<!-- .slide: class="img-right" -->
+## Cut to the chase, Lucas...
+Yes, sorry! Here we will care about the following:
 
-## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/5.png)
-
-We consider the following measures:
-- Repetitions
-- Adjacencies
-- Turning Points
-- Distances
---
+> **Do people doing a random generation task behave differently than if they are saying things as they come to mind?**
 
