@@ -32,19 +32,18 @@ Twofold:
 - To relate this process to what you've learned in this module.  <!-- .element: class="fragment fade-in-then-semi-out" -->
 
 ---
-
+<!-- .slide: class="figure" -->
 ## Target Article
 ![](images/article-face.png)
 
-https://doi.org/10.1016/j.cognition.2026.106554
-[@castillo2026RandomGenerationWhat]
+*https://doi.org/10.1016/j.cognition.2026.106554 [@castillo2026RandomGenerationWhat]* 
 
 ---
 <!-- .slide: class="img-left" -->
 
 ## Warning!
 
-![](images/placeholder.svg)<!-- .element height="50%" width="50%" -->
+![](images/placeholder.svg)
 
 Venn diagram
 
