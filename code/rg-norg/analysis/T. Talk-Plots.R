@@ -260,9 +260,10 @@ descr %>%
       t.test(rg_wide$D, mu = exp$mean[exp$name == "D"])$p.value
     )
   ) %>% 
-  mutate(across(mean:p, \(x){round(x, 3)})) %>% 
+  mutate(across(mean:p, \(x){round(x, 2)})) %>% 
   mutate(p = ifelse(p==0, "p < .001", p)) %>% 
   knitr::kable(format = "markdown")
+
 
 
 
