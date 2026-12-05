@@ -37,25 +37,25 @@
 
 --
 ## Repetition Avoidance
-![](../code/rg-norg/analysis/talk_plots/binomial/1.png)
+![](code/rg-norg/analysis/talk_plots/binomial/1.png)
 --
 ## Repetition Avoidance
-![](../code/rg-norg/analysis/talk_plots/binomial/1b.png)
+![](code/rg-norg/analysis/talk_plots/binomial/1b.png)
 --
 ## Repetition Avoidance
-![](../code/rg-norg/analysis/talk_plots/binomial/2.png)
+![](code/rg-norg/analysis/talk_plots/binomial/2.png)
 --
 ## Repetition Avoidance
-![](../code/rg-norg/analysis/talk_plots/binomial/3.png)
+![](code/rg-norg/analysis/talk_plots/binomial/3.png)
 --
 ## Repetition Avoidance
-![](../code/rg-norg/analysis/talk_plots/siggrid/1.png)
+![](code/rg-norg/analysis/talk_plots/siggrid/1.png)
 --
 ## Repetition Avoidance
-![](../code/rg-norg/analysis/talk_plots/siggrid/2.png)
+![](code/rg-norg/analysis/talk_plots/siggrid/2.png)
 --
 ## Repetition Avoidance
-![](../code/rg-norg/analysis/talk_plots/siggrid/3.png)
+![](code/rg-norg/analysis/talk_plots/siggrid/3.png)
 
 --
 

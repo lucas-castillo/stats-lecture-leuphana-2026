@@ -7,26 +7,26 @@
 
 ## Is this sequence random?
 
-![](../images/rng.png)
+![](images/rng.png)
 
 *All random sequences are possible*
 
 --
 <!-- .slide: class="img-right" -->
 ## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/1.png)
+![](code/rg-norg/analysis/talk_plots/measures/1.png)
 <!-- TODO: Make images bigger -->
 --
 <!-- .slide: class="img-right" -->
 ## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/2.png)
+![](code/rg-norg/analysis/talk_plots/measures/2.png)
 
 We consider the following measures:
 - Repetitions
 --
 <!-- .slide: class="img-right" -->
 ## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/3.png)
+![](code/rg-norg/analysis/talk_plots/measures/3.png)
 
 We consider the following measures:
 - Repetitions
@@ -34,7 +34,7 @@ We consider the following measures:
 --
 <!-- .slide: class="img-right" -->
 ## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/4.png)
+![](code/rg-norg/analysis/talk_plots/measures/4.png)
 
 We consider the following measures:
 - Repetitions
@@ -45,7 +45,7 @@ We consider the following measures:
 <!-- .slide: class="img-right" -->
 
 ## Measures
-![](../code/rg-norg/analysis/talk_plots/measures/5.png)
+![](code/rg-norg/analysis/talk_plots/measures/5.png)
 
 We consider the following measures:
 - Repetitions
@@ -65,7 +65,7 @@ We consider the following measures:
 
 ## Descriptive Analyses
 
-![](../code/rg-norg/analysis/talk_plots/descriptives/1.png)
+![](code/rg-norg/analysis/talk_plots/descriptives/1.png)
 
 *Distribution of measures*
 
@@ -75,7 +75,7 @@ We consider the following measures:
 
 ## Descriptive Analyses
 
-![](../code/rg-norg/analysis/talk_plots/descriptives/2.png)
+![](code/rg-norg/analysis/talk_plots/descriptives/2.png)
 
 *Distribution of measures*
 
@@ -94,7 +94,7 @@ We consider the following measures:
 <!-- .slide: class="figure" -->
 ## Descriptive Analyses
 
-![](../code/rg-norg/analysis/talk_plots/descriptives/3.png)
+![](code/rg-norg/analysis/talk_plots/descriptives/3.png)
 
 *Distribution of measures, compared to expectations from randomness (dashed)*
 
@@ -137,14 +137,14 @@ $$ M_i = \frac12 (M_{RG, i} + M_{CTM, i})$$
 ## Any other issue?
 Assumption of normality <!-- .element: class="fragment fade-in-then-semi-out" -->
 
-![](../code/rg-norg/analysis/talk_plots/descriptives/3.png) <!-- .element: class="fragment fade-in-then-semi-out" -->
+![](code/rg-norg/analysis/talk_plots/descriptives/3.png) <!-- .element: class="fragment fade-in-then-semi-out" -->
 
 --
 <!-- .slide: class="cols" -->
 
 ## Dealing with Normality
 **Transform the data**
-![](../code/rg-norg/analysis/talk_plots/descriptives/trans.png)
+![](code/rg-norg/analysis/talk_plots/descriptives/trans.png)
 t-test with sqrt(R) -> $p = .002$
 <!-- col -->
 **Non-parametric test**
@@ -157,7 +157,7 @@ $p = 0.04658$
 <!-- .slide: class="figure" -->
 ## Are the two conditions different?
 
-![](../code/rg-norg/analysis/talk_plots/comparisons/1.png)
+![](code/rg-norg/analysis/talk_plots/comparisons/1.png)
 
 --
 
@@ -165,7 +165,7 @@ $p = 0.04658$
 
 ## Are the two conditions different?
 
-![](../code/rg-norg/analysis/talk_plots/comparisons/0.png)
+![](code/rg-norg/analysis/talk_plots/comparisons/0.png)
 
 *Group Level Differences between conditions (dashed line = expectations from randomness)*
 
@@ -175,7 +175,7 @@ $p = 0.04658$
 
 ## Are the two conditions different?
 
-![](../code/rg-norg/analysis/talk_plots/comparisons/4.png)
+![](code/rg-norg/analysis/talk_plots/comparisons/4.png)
 
 *Per-participant differences between conditions (dashed line = expectations from randomness)*
 

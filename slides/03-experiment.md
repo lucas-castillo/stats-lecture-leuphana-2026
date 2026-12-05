@@ -21,7 +21,7 @@
 <!-- .slide: class="figure" -->
 
 ## Instructions
-![](../images/women-paper.png)
+![](images/women-paper.png)
 
 *A photographer takes a picture of 10,000 (men/women). They each write their height on a piece of paper.*
 --

@@ -15,7 +15,7 @@
 
 --
 ## Cover Letter
- <iframe src="../images/cover-letter.pdf" title="Cover Letter" width=1200 height=500></iframe> 
+ <iframe src="images/cover-letter.pdf" title="Cover Letter" width=1200 height=500></iframe> 
 --
 
 ## Response to (anonymous) reviewers
@@ -38,11 +38,11 @@ What did the reviewers want?
 --
 
 ## Response Letter
- <iframe src="../images/response.pdf" title="Response Letter" width=1200 height=500></iframe> 
+ <iframe src="images/response.pdf" title="Response Letter" width=1200 height=500></iframe> 
 --
 
 ## Marked-up manuscript
- <iframe src="../images/diff.pdf" title="Diff manuscript" width=1200 height=500></iframe> 
+ <iframe src="images/diff.pdf" title="Diff manuscript" width=1200 height=500></iframe> 
 --
 
 ## Acceptance
