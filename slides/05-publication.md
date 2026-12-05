@@ -51,3 +51,5 @@ After three rounds of reviews... it got accepted!
 Advertise it a little bit on social media, etc. 
 
 Proofs...😪  <!-- .element: class="fragment fade-in-then-semi-out" -->
+
+Celebrate!  <!-- .element: class="fragment fade-in-then-semi-out" -->
