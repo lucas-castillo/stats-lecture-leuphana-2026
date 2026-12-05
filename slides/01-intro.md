@@ -1,13 +1,15 @@
 <!-- .slide: class="title" -->
 
-# Presentation Title
+# The journey of a paper
 
-Subtitle or author
+From idea to finished product
+<div style="font-size:.8em">
 
-Venue · Date
+Lucas Castillo
 
-Note:
-Presenter notes go here. Only visible in speaker view (press S).
+Leuphana University Lüneburg · 15th December 2026
+
+</div>
 
 ---
 
@@ -15,7 +17,7 @@ Presenter notes go here. Only visible in speaker view (press S).
 
 ## About Me
 
-![](images/placeholder.svg)
+![](images/lucas.jpeg)
 
 - Research Fellow at the University of Warwick  <!-- .element: class="fragment fade-in-then-semi-out" -->
 - Study cognitive processes  <!-- .element: class="fragment fade-in-then-semi-out" -->
@@ -39,13 +41,11 @@ Twofold:
 *https://doi.org/10.1016/j.cognition.2026.106554 [@castillo2026RandomGenerationWhat]* 
 
 ---
-<!-- .slide: class="img-left" -->
+<!-- .slide: class="figure" -->
 
 ## Warning!
 
-![](images/placeholder.svg)
-
-Venn diagram
+![](images/venn.svg)
 
 ---
 ## Agenda
@@ -53,6 +53,5 @@ Venn diagram
 1. Experiment  <!-- .element: class="fragment fade-in-then-semi-out" -->
 1. Analyses  <!-- .element: class="fragment fade-in-then-semi-out" -->
     - Descriptive Analyses
-    - Confirmatory comparisons
-    - Exploratory Analyses
+    - Comparisons between conditions
 1. Publication  <!-- .element: class="fragment fade-in-then-semi-out" -->

@@ -55,9 +55,10 @@ We consider the following measures:
 
 --
 ## Analysis Plan
-- Are the measures different from randomness? *(yes)*
-- Are the measures different in both conditions? *(no)*
+- Are the measures different from randomness? <span style="color:var(--c-2)">*(yes)*</span>
+- Are the measures different in both conditions? <span style="color:var(--c-2)">*(no)*</span>
 
+<span class="fragment" style="color:var(--c-2)">(*Pre-registered hypotheses*)</span>
 --
 
 <!-- .slide: class="figure" -->
@@ -100,7 +101,7 @@ We consider the following measures:
 --
 ## Are people's measures different to randomness?
 
-**One Sample t test** 
+**One Sample t-test**  <!-- .element: class="fragment fade-in-then-semi-out" -->
 
 <div class="fragment" style="font-size:.8em">
 
@@ -113,14 +114,47 @@ We consider the following measures:
 
 </div>
 
+--
+## Any issues here?
+
+
 Independence of errors? <!-- .element: class="fragment fade-in-then-semi-out" -->
 
 In this analysis I get one measure per participant (avg. score across 2 sequences) before the analysis. <!-- .element: class="fragment fade-in-then-semi-out" -->
 
 --
+## Any issues here?
+
+
+Independence of errors? 
+
+In this analysis I get one measure per participant (avg. score across 2 sequences) before the analysis. 
+
+$$ M_i = \frac12 (M_{RG, i} + M_{CTM, i})$$
+
+--
+
+## Any other issue?
+Assumption of normality <!-- .element: class="fragment fade-in-then-semi-out" -->
+
+![](../code/rg-norg/analysis/talk_plots/descriptives/3.png) <!-- .element: class="fragment fade-in-then-semi-out" -->
+
+--
+<!-- .slide: class="cols" -->
+
+## Dealing with Normality
+**Transform the data**
+![](../code/rg-norg/analysis/talk_plots/descriptives/trans.png)
+t-test with sqrt(R) -> $p = .002$
+<!-- col -->
+**Non-parametric test**
+```r
+wilcox.test(R, mu = expected_R)
+```
+$p = 0.04658$
+--
 
 <!-- .slide: class="figure" -->
-
 ## Are the two conditions different?
 
 ![](../code/rg-norg/analysis/talk_plots/comparisons/1.png)

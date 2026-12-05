@@ -10,7 +10,7 @@
 
 ## Random Generation Task
 
-![](images/placeholder.svg)
+![](images/procedure.png)
 
 - Participants produce a sequence of items at random [@baddeley1966CapacityGeneratingInformation]. <!-- .element: class="fragment fade-in-then-semi-out" -->
   > Attempt to generate a random sequence of numbers between 1 and 10. Imagine having these numbers written on pieces of paper placed in a hat. Shake the hat, draw out a piece of paper and read the number. Then put the paper back into the hat, shake it again, and draw another number out <!-- .element: style="font-size:.5em" --> https://www.lancaster.ac.uk/staff/towse/rgpage.html

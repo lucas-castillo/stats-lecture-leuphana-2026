@@ -29,7 +29,7 @@ tibble(x = 0:17) %>%
   scale_fill_manual(values = cat.colours[2:1]) +
   scale_x_continuous(breaks=0:17, expand = c(0, .5)) +
   ylab("p") + xlab("N attendees with at least one repetition") +
-  myTheme() +
+  myTheme(20) +
   theme(legend.position = "none") +
   annotate(
     geom = "text",
@@ -50,7 +50,7 @@ tibble(x = 0:17) %>%
   scale_fill_manual(values = cat.colours[rep(2, 2)]) +
   scale_x_continuous(breaks=0:17) +
   ylab("p") + xlab("N attendees with at least one repetition") +
-  myTheme() +
+  myTheme(20) +
   theme(legend.position = "none")
 
 ggsave("talk_plots/binomial/1b.png")
@@ -66,7 +66,7 @@ tibble(x = 0:17) %>%
   scale_fill_manual(values = cat.colours[2:1]) +
   scale_x_continuous(breaks=0:17) +
   ylab("p") + xlab("N attendees with at least one repetition") +
-  myTheme() +
+  myTheme(20) +
   theme(legend.position = "none") +
   annotate(
     geom = "text",
@@ -95,7 +95,7 @@ expand_grid(
   scale_y_continuous(breaks = 10:17, expand = c(0, 0)) +
   xlab("Attendees with 1 or more repetitions") +
   ylab("Total Number of Attendees") +
-  myTheme()
+  myTheme(20)
 
 
 
@@ -266,6 +266,32 @@ descr %>%
   mutate(across(mean:p, \(x){round(x, 2)})) %>%
   mutate(p = ifelse(p==0, "p < .001", p)) %>%
   knitr::kable(format = "markdown")
+
+## normality
+R.fix <- rg_wide %>% 
+  group_by(uuid) %>% 
+  summarise(R = mean(R), boot_R = mean(boot_R)) %>% 
+  pivot_longer(R:boot_R) %>% 
+  mutate(
+    R.sqrt = sqrt(value),
+    R.log = log(value + 1e-8),
+    R.inv = 1/(value + 1e-8)
+  )
+
+R.fix %>% 
+  filter(name == "R") %>% 
+  select(-name) %>% 
+  rename(R = "value") %>% 
+  pivot_longer(R:R.inv) %>% 
+  ggplot(aes(value)) + 
+  geom_histogram(fill = cat.colours[1]) + 
+  facet_wrap(vars(name), scales="free") + 
+  myTheme()
+
+
+
+t.test(sqrt(mpm$R), mu = sqrt(exp$mean[exp$name == fancy_names["R"]]))
+wilcox.test(mpm$R, mu = exp$mean[exp$name == fancy_names["R"]])
 
 # Comparative -------------------------------------------------------------
 agg <- rg_wide.fancy %>%
