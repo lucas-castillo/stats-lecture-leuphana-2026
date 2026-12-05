@@ -288,7 +288,7 @@ R.fix %>%
   facet_wrap(vars(name), scales="free") + 
   myTheme()
 
-
+ggsave("talk_plots/descriptives/trans.png")
 
 t.test(sqrt(mpm$R), mu = sqrt(exp$mean[exp$name == fancy_names["R"]]))
 wilcox.test(mpm$R, mu = exp$mean[exp$name == fancy_names["R"]])
